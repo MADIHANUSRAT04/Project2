@@ -1,0 +1,70 @@
+<nav class="navbar-custom">
+
+  <!-- Left side -->
+  <div class="nav-left">
+    <div class="logo">
+      <span class="brand">Zomato</span>
+      
+    </div>
+
+    <a routerLink="/" routerLinkActive="active-link">Home</a>
+
+    <!-- FOOD DROPDOWN — Only when logged in -->
+    <div class="dropdown" *ngIf="auth.isLoggedIn()">
+      <button class="dropbtn" (click)="toggleDropdown()">
+        Food ▾
+      </button>
+
+      <div class="dropdown-content" *ngIf="dropdownOpen">
+
+        <!-- VEG -->
+        <div>
+          <h5 (click)="toggleCategory('veg')" class="cat-head">
+            🥗 Veg ▾
+          </h5>
+          <ul *ngIf="showVeg">
+            <li *ngFor="let f of vegFood">{{ f.name }} - ₹{{ f.price }}</li>
+          </ul>
+        </div>
+
+        <!-- NON-VEG -->
+        <div>
+          <h5 (click)="toggleCategory('nonveg')" class="cat-head">
+            🍗 Non-Veg ▾
+          </h5>
+          <ul *ngIf="showNonVeg">
+            <li *ngFor="let f of nonVegFood">{{ f.name }} - ₹{{ f.price }}</li>
+          </ul>
+        </div>
+
+        <!-- DESSERT -->
+        <div>
+          <h5 (click)="toggleCategory('dessert')" class="cat-head">
+            🍰 Dessert ▾
+          </h5>
+          <ul *ngIf="showDessert">
+            <li *ngFor="let f of dessertFood">{{ f.name }} - ₹{{ f.price }}</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Right side -->
+  <div class="nav-right">
+
+    <!-- Before login -->
+    <ng-container *ngIf="!auth.isLoggedIn()">
+      <a routerLink="/signup" class="signup-btn">Signup</a>
+      <a routerLink="/login" class="login-btn">Login</a>
+    </ng-container>
+
+    <!-- After login -->
+    <ng-container *ngIf="auth.isLoggedIn()">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </ng-container>
+
+  </div>
+
+</nav>

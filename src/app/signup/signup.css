@@ -1,0 +1,16 @@
+.form-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.form-box {
+  width: 380px;
+  border-radius: 12px;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 2px;
+}

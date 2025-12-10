@@ -1,0 +1,86 @@
+.carousel-item img {
+  height: 300px;      /* reduce height */
+  object-fit: cover;  /* crop nicely */
+  border-radius: 10px;
+}
+.navbar-custom {
+  padding: 10px 25px;
+  background-color: #d9232d;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo .brand {
+  font-weight: bold;
+  font-size: 22px;
+}
+
+.nav-left a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+.active-link {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Dropdown */
+.dropbtn {
+  background-color: white;
+  color: #d9232d;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 35px;
+  background: white;
+  padding: 15px;
+  border-radius: 6px;
+  width: 200px;
+  color: black;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.cat-head {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+ul {
+  padding-left: 15px;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+/* Right side buttons */
+.signup-btn, .login-btn {
+  color: white;
+  margin-right: 15px;
+}
+
+.logout-btn {
+  background: white;
+  color: #d9232d;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
